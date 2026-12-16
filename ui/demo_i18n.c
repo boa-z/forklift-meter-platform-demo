@@ -142,8 +142,8 @@ _Static_assert(sizeof(tags) / sizeof(tags[0]) == DEMO_TXT_COUNT + 1, "demo tag c
 #define DEMO_FAULT_COUNT (DEMO_TXT_COUNT - DEMO_TXT_FAULT_0)
 /* 语言表：编号即持久化语言字节。英文保持控件设计时的字体，中文使用仓库内固定的子集字体。 */
 static const hmi_i18n_language_t demo_languages[] = {
-    {HMI_LANGUAGE_EN, HMI_LANGUAGE_CODE_EN, NULL, NULL},
-    {HMI_LANGUAGE_ZH, HMI_LANGUAGE_CODE_ZH, &meter_demo_cjk_20, &meter_demo_cjk_20}};
+    [HMI_LANGUAGE_ZH] = {HMI_LANGUAGE_ZH, HMI_LANGUAGE_CODE_ZH, &meter_demo_cjk_20, &meter_demo_cjk_20},
+    [HMI_LANGUAGE_EN] = {HMI_LANGUAGE_EN, HMI_LANGUAGE_CODE_EN, NULL, NULL}};
 bool demo_i18n_init(void)
 {
     return hmi_i18n_register_languages(demo_languages, sizeof(demo_languages) / sizeof(demo_languages[0])) &&

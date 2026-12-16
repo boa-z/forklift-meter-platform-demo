@@ -1,5 +1,6 @@
 #include "product/product.h"
 #include "generated/demo_catalog.h"
+#include "i18n/generated/demo_i18n_data.h"
 #include "protocol/can/demo_pdo.h"
 #include "services/settings_app.h"
 #ifdef HMI_HEADLESS
@@ -53,7 +54,10 @@ static const hmi_periodic_frame_t periodic[] = {
     {.frame = {.bus = HMI_BUS_CAN0, .id = 0x2f0u}, .period_ms = 100u, .encode = tx_encode},
     {.frame = {.bus = HMI_BUS_CAN0, .id = DEMO_PDO_MOTION_ID}, .period_ms = 100u, .encode = demo_pdo_encode},
     {.frame = {.bus = HMI_BUS_CAN0, .id = DEMO_PDO_STATUS_ID}, .period_ms = 100u, .encode = demo_pdo_encode}};
+static const hmi_initial_settings_t initial_settings = {
+    .language = DEMO_I18N_DATA_DEFAULT_LANGUAGE, .brightness = 80u, .can_rate = HMI_CAN_RATE_500K};
 static const hmi_product_t product = {.id = "reference-demo",
+                                      .initial_settings = &initial_settings,
                                       .protocols = &meter_demo_protocols,
                                       .routes = &meter_demo_routes,
                                       .ui = PRODUCT_UI,

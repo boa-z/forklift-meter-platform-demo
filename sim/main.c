@@ -121,7 +121,7 @@ int main(int argc, char **argv)
     hmi_runtime_t runtime;
     demo_domain_store_t store;
     hmi_core_storage_t storage = demo_domain_bind(&store);
-    if (!hmi_core_init(&core, product->catalog, &storage) ||
+    if (!hmi_core_init_with_settings(&core, product->catalog, &storage, product->initial_settings) ||
         !hmi_runtime_init(&runtime, product, hmi_core_apply, &core))
         return 3;
     action_context_t act = {&core, product};

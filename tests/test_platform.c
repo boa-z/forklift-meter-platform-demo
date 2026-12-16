@@ -276,13 +276,13 @@ static int settings(void)
     hmi_core_storage_t bound = storage();
     CHECK(hmi_core_init(&core_state, &meter_demo_catalog, &bound));
     const hmi_action_t units = {HMI_ACTION_UNITS, 0, 1};
-    const hmi_action_t language = {HMI_ACTION_LANGUAGE, 0, HMI_LANGUAGE_ZH};
+    const hmi_action_t language = {HMI_ACTION_LANGUAGE, 0, HMI_LANGUAGE_EN};
     CHECK(hmi_core_action(&core_state, &units));
     CHECK(hmi_core_action(&core_state, &language));
     CHECK(hmi_core_parameter(&core_state, DEMO_PARAMETER_MAX_SPEED, 33));
     float speed = 0;
     CHECK(hmi_snapshot_parameter(&core_state.snapshot, DEMO_PARAMETER_MAX_SPEED, &speed) && speed == 33);
-    CHECK(core_state.snapshot.imperial && core_state.snapshot.language == HMI_LANGUAGE_ZH);
+    CHECK(core_state.snapshot.imperial && core_state.snapshot.language == HMI_LANGUAGE_EN);
     const hmi_action_t invalid = {HMI_ACTION_LANGUAGE, 0, 2};
     CHECK(!hmi_core_action(&core_state, &invalid));
     return 0;

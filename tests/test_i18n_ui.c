@@ -1,4 +1,5 @@
 #include "core/hmi_core.h"
+#include "i18n/generated/demo_i18n_data.h"
 #include "platform/host/host_platform.h"
 #include "ui/demo_internal.h"
 #include <stdio.h>
@@ -54,6 +55,7 @@ int main(void)
     hmi_core_storage_t storage = {signal_slots, DEMO_SIGNAL_SLOTS, parameter_slots, DEMO_PARAMETER_SLOTS,
                                     fault_slots, DEMO_FAULT_SLOTS};
     CHECK(hmi_core_init(&core, &meter_demo_catalog, &storage));
+    core.snapshot.language = DEMO_I18N_DATA_DEFAULT_LANGUAGE;
     lv_init();
     CHECK(hmi_i18n_init());
     CHECK(demo_i18n_init());

@@ -11,13 +11,13 @@
   "languages": [
     {
       "id": 0,
-      "code": "en",
-      "plural": "one_other"
+      "code": "zh-CN",
+      "plural": "other_only"
     },
     {
       "id": 1,
-      "code": "zh-CN",
-      "plural": "other_only"
+      "code": "en",
+      "plural": "one_other"
     }
   ]
 }

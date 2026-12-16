@@ -5,7 +5,7 @@
 /* 启用的语言数；语言编号 0..1 即持久化的语言字节。 */
 #define DEMO_I18N_DATA_LANGUAGE_COUNT 2u
 /* 首次开机（没有已存设置）使用的语言。 */
-#define DEMO_I18N_DATA_DEFAULT_LANGUAGE 0u
+#define DEMO_I18N_DATA_DEFAULT_LANGUAGE 1u
 extern const hmi_i18n_language_t demo_i18n_data_languages[DEMO_I18N_DATA_LANGUAGE_COUNT];
 /* lv_i18n 语言包，以 NULL 结尾；第一项是源语言，译文缺失时回退到它。 */
 extern const lv_i18n_language_pack_t demo_i18n_data_pack[DEMO_I18N_DATA_LANGUAGE_COUNT + 1u];
